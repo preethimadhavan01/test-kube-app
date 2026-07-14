@@ -1,0 +1,42 @@
+# Default values for hes chart.
+
+replicaCount: 2
+
+image:
+  repository: hello-world-server
+  tag: "1.0.0"
+  pullPolicy: IfNotPresent
+
+imagePullSecrets: []
+
+service:
+  type: LoadBalancer
+  port: 80
+  targetPort: 8080
+  # MetalLB pool configuration for fixed IP assignment
+  # VIP is pinned via annotation — not spec.loadBalancerIP
+  annotations:
+    metallb.io/address-pool: metallb-pax-pool
+    metallb.io/loadBalancerIPs: "172.23.7.128"
+
+resources:
+  requests:
+    cpu: 100m
+    memory: 128Mi
+  limits:
+    cpu: 500m
+    memory: 256Mi
+
+# Cilium network policy. Allow-all is a deliberate placeholder for the
+# current phase of the PaaS cluster build-out.
+networkPolicy:
+  enabled: true
+  allowAllIngress: true
+  allowAllEgress: true
+
+nodeSelector: {}
+
+tolerations: []
+
+labels:
+  app: hello-world

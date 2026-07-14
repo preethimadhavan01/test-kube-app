@@ -1,0 +1,23 @@
+{{- if .Values.networkPolicy.enabled }}
+apiVersion: cilium.io/v2
+kind: CiliumNetworkPolicy
+metadata:
+  name: {{ .Release.Name }}-hello-world
+  labels:
+    app: {{ .Values.labels.app }}
+    release: {{ .Release.Name }}
+spec:
+  endpointSelector:
+    matchLabels:
+      app: {{ .Values.labels.app }}
+  {{- if .Values.networkPolicy.allowAllIngress }}
+  ingress:
+    - fromEntities:
+        - all
+  {{- end }}
+  {{- if .Values.networkPolicy.allowAllEgress }}
+  egress:
+    - toEntities:
+        - all
+  {{- end }}
+{{- end }}

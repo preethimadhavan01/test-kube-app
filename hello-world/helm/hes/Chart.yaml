@@ -1,0 +1,13 @@
+apiVersion: v2
+name: hes
+description: A simple Go hello world server for k3s cluster
+type: application
+version: 1.0.0
+appVersion: "1.0.0"
+keywords:
+  - go
+  - hello-world
+  - demo
+  - k3s
+maintainers:
+  - name: Platform Team

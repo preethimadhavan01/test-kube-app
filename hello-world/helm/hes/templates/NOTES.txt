@@ -1,0 +1,28 @@
+Hello World server has been deployed!
+
+Your deployment is running with {{ .Values.replicaCount }} replica(s).
+
+{{- if eq .Values.service.type "LoadBalancer" }}
+Get the external IP address:
+  kubectl get svc {{ .Release.Name }}-hello-world
+
+{{- else if eq .Values.service.type "NodePort" }}
+Get the NodePort:
+  kubectl get svc {{ .Release.Name }}-hello-world -o jsonpath='{.spec.ports[0].nodePort}'
+
+Access the service at:
+  http://<NODE_IP>:<NODE_PORT>/
+
+{{- else if eq .Values.service.type "ClusterIP" }}
+Port-forward to access the service:
+  kubectl port-forward svc/{{ .Release.Name }}-hello-world 8080:80
+
+Access the service at:
+  http://localhost:8080/
+{{- end }}
+
+Test the health endpoint:
+  curl http://<SERVICE_ADDRESS>/health
+
+Check pod status:
+  kubectl get pods -l app={{ .Values.labels.app }}
